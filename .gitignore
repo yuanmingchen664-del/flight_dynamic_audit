@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+
+build/
+dist/
+*.spec.bak
+
+web_uploads/
+web_outputs/
+outputs/
+
+*.zip
+*.log
+.DS_Store
+
+# Sensitive/local sample data and generated reports.
+运行监控TEST.xls
+运行监控TEST_督查结果.xlsx
+运行风险控制中心运行管理室排班表（2026年7月）.xlsm
+

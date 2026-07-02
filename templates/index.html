@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>航班动态维护督查</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <h1>航班动态维护督查</h1>
+          <p>上传航班动态表，自动分类输出维护问题和临界延误航班。</p>
+        </div>
+        <a id="downloadLink" class="download-link disabled" href="#" aria-disabled="true">下载结果</a>
+      </section>
+
+      <section class="workspace">
+        <form id="auditForm" class="upload-panel">
+          <label class="file-drop" for="fileInput">
+            <span class="file-icon">+</span>
+            <span class="file-title" id="fileTitle">选择 Excel 文件</span>
+            <span class="file-meta">支持 .xls、.xlsx、.xlsm</span>
+          </label>
+          <input id="fileInput" name="file" type="file" accept=".xls,.xlsx,.xlsm" />
+          <button id="submitButton" type="submit">开始督查</button>
+          <div id="statusText" class="status-text">等待上传</div>
+        </form>
+
+        <section class="summary-panel" aria-label="分类汇总">
+          <div class="metric total">
+            <span class="metric-label">问题合计</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div id="summaryGrid" class="summary-grid"></div>
+        </section>
+      </section>
+
+      <section class="chart-panel">
+        <div class="chart-head">
+          <h2>IOPS 系统时间节点维护问题</h2>
+        </div>
+        <div class="chart-body">
+          <canvas id="issueChart" width="320" height="240" aria-label="IOPS 系统时间节点维护问题饼图"></canvas>
+          <div id="chartLegend" class="chart-legend"></div>
+        </div>
+      </section>
+
+      <section class="result-panel">
+        <div class="tabs" id="tabs"></div>
+        <div class="table-wrap">
+          <table id="resultTable">
+            <thead></thead>
+            <tbody>
+              <tr>
+                <td class="empty-state">暂无结果</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="report-panel">
+        <div class="report-head">
+          <h2>督查报告</h2>
+          <button id="downloadReportButton" type="button" disabled>下载报告</button>
+        </div>
+        <textarea id="reportText" readonly placeholder="完成督查后自动生成报告"></textarea>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
